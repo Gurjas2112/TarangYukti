@@ -3,8 +3,14 @@
 useDefault = true
 
 [allowlist]
-description = "Azure built-in role definition IDs (public, the same in every tenant)"
+description = "Public values that look like keys"
+# Match against the whole line, so an allowance can name the variable as well as the value.
+regexTarget = "line"
 regexes = [
+  # Azure built-in role definition IDs (public, the same in every tenant)
   '''7f951dda-4ed3-4680-a7ca-43fe172d538d''',  # AcrPull
   '''4633458b-17de-408a-b874-0445c86b69e6''',  # Key Vault Secrets User
+  # Akamai mPulse (boomerang) page-analytics key embedded in saved government web pages under kb/sources/captured/.
+  # It is public by design: every visitor's browser downloads it with the page.
+  '''BOOMR_API_key="''',
 ]
